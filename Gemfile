@@ -72,4 +72,4 @@ end
 
 gem "twilio-ruby", "~> 7.9"
 
-gem "prawn", "~> 2.4"
+gem "prawn", "~> 2.5"
