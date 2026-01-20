@@ -1,0 +1,35 @@
+<style>
+.otp-box{
+  max-width:420px;
+  margin:100px auto;
+  padding:25px;
+  background:#fff;
+  border-radius:12px;
+  box-shadow:0 15px 40px rgba(0,0,0,.15);
+  text-align:center
+}
+input{
+  width:100%;
+  padding:12px;
+  margin:15px 0;
+  font-size:16px
+}
+button{
+  padding:12px 30px;
+  background:#007bff;
+  color:#fff;
+  border:none;
+  border-radius:8px;
+  font-size:16px;
+  cursor:pointer
+}
+</style>
+
+<div class="otp-box">
+  <h2>Email Verification</h2>
+
+  <%= form_with url: confirm_email_user_path(@user), local: true do %>
+    <%= text_field_tag :otp, nil, placeholder: "Enter Email OTP" %>
+    <button type="submit">Verify OTP</button>
+  <% end %>
+</div>

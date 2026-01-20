@@ -1,0 +1,208 @@
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:linear-gradient(135deg,#eef2f7,#dbe4f0);
+  font-family:"Segoe UI",Arial,sans-serif;
+  color:#333;
+  line-height:1.6
+}
+.profile-container{
+  max-width:1100px;
+  margin:40px auto;
+  background:#fff;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 25px 60px rgba(0,0,0,.15);
+  animation:fadeIn .8s ease-in-out
+}
+.profile-header{
+  display:flex;
+  align-items:center;
+  padding:30px;
+  background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  color:#fff
+}
+.profile-photo{
+  width:220px;
+  height:220px;
+  border-radius:50%;
+  overflow:hidden;
+  border:6px solid #fff;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+  transition:transform .4s ease,box-shadow .4s ease
+}
+.profile-photo:hover{
+  transform:scale(1.08);
+  box-shadow:0 20px 40px rgba(0,0,0,.5)
+}
+.profile-photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover
+}
+.profile-info{
+  margin-left:30px
+}
+.profile-info h1{
+  font-size:38px;
+  font-weight:700;
+  margin-bottom:10px
+}
+.profile-info p{
+  font-size:16px;
+  opacity:.9
+}
+.profile-body{
+  padding:40px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px
+}
+.card{
+  background:#f9fbfd;
+  border-radius:14px;
+  padding:25px;
+  box-shadow:0 10px 25px rgba(0,0,0,.08);
+  transition:transform .3s ease,box-shadow .3s ease
+}
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 20px 40px rgba(0,0,0,.15)
+}
+.card h3{
+  font-size:22px;
+  margin-bottom:15px;
+  color:#203a43;
+  border-bottom:2px solid #ddd;
+  padding-bottom:8px
+}
+.detail{
+  margin-bottom:12px;
+  font-size:16px
+}
+.detail span{
+  font-weight:600;
+  color:#000
+}
+.bio-text{
+  font-size:15px;
+  color:#444;
+  background:#fff;
+  padding:15px;
+  border-radius:10px;
+  border-left:4px solid #2c5364
+}
+.media-section{
+  grid-column:1/-1;
+  display:flex;
+  gap:30px;
+  flex-wrap:wrap
+}
+.resume-box{
+  flex:1;
+  padding:20px;
+  border-radius:12px;
+  background:linear-gradient(135deg,#fff,#eef2f7);
+  box-shadow:0 10px 25px rgba(0,0,0,.1)
+}
+.resume-box a{
+  display:inline-block;
+  padding:12px 22px;
+  background:#2c5364;
+  color:#fff;
+  text-decoration:none;
+  border-radius:8px;
+  font-weight:600;
+  transition:background .3s ease,transform .3s ease
+}
+.resume-box a:hover{
+  background:#0f2027;
+  transform:scale(1.05)
+}
+.video-box{
+  flex:1;
+  padding:20px;
+  border-radius:12px;
+  background:#000
+}
+.video-box video{
+  width:100%;
+  border-radius:10px
+}
+.profile-footer{
+  padding:20px;
+  text-align:center;
+  background:#f1f4f8;
+  font-size:14px;
+  color:#777
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:900px){
+  .profile-header{
+    flex-direction:column;
+    text-align:center
+  }
+  .profile-info{
+    margin-left:0;
+    margin-top:20px
+  }
+  .profile-body{
+    grid-template-columns:1fr
+  }
+  .profile-photo{
+    width:180px;
+    height:180px
+  }
+}
+</style>
+
+<div class="profile-container">
+  <div class="profile-header">
+    <div class="profile-photo">
+      <%= image_tag(@user.photo) if @user.photo.attached? %>
+    </div>
+
+    <div class="profile-info">
+      <h1><%= @user.name %></h1>
+      <p><%= @user.email %></p>
+    </div>
+  </div>
+
+  <div class="profile-body">
+    <div class="card">
+      <h3>Personal Details</h3>
+      <div class="detail"><span>Age:</span> <%= @user.age %></div>
+      <div class="detail"><span>Gender:</span> <%= @user.gender %></div>
+      <div class="detail"><span>Mobile:</span> <%= @user.mobile_number %></div>
+    </div>
+
+    <div class="card">
+      <h3>Bio</h3>
+      <div class="bio-text"><%= @user.bio %></div>
+    </div>
+
+    <div class="media-section">
+      <% if @user.resume.attached? %>
+        <div class="resume-box">
+          <h3>Resume</h3>
+          <%= link_to "Download Resume", rails_blob_path(@user.resume, disposition: :attachment) %>
+        </div>
+      <% end %>
+
+      <% if @user.intro_video.attached? %>
+        <div class="video-box">
+          <video controls>
+            <source src="<%= url_for(@user.intro_video) %>" type="video/mp4">
+          </video>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="profile-footer">
+    © User Profile Application
+  </div>
+</div>

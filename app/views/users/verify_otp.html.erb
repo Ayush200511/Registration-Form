@@ -1,0 +1,25 @@
+<style>
+  .otp-box {
+    max-width: 400px;
+    margin: 80px auto;
+    padding: 25px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    border-radius: 10px;
+    text-align: center;
+  }
+</style>
+
+<div class="otp-box">
+  <h2>Verify OTP</h2>
+
+  <%= form_with url: confirm_otp_users_path(user_id: @user.id), local: true do %>
+    <label>Enter OTP</label><br><br>
+    <%= text_field_tag :otp, nil, required: true %><br><br>
+    <%= submit_tag "Confirm", class: "submit-btn" %>
+  <% end %>
+  <%= button_to "Resend OTP",
+    resend_otp_users_path(user_id: @user.id),
+    method: :post,
+    style: "margin-top:10px;" %>
+</div>

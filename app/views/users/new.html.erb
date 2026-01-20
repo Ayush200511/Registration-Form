@@ -1,0 +1,290 @@
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:linear-gradient(135deg,#e9eef4,#dce5f0);
+  font-family:"Segoe UI",Arial,sans-serif;
+  color:#222;
+  min-height:100vh
+}
+.form-page{
+  width:820px;
+  margin:40px auto;
+  background:#fff;
+  border-radius:18px;
+  padding:40px;
+  position:relative;
+  box-shadow:0 35px 80px rgba(0,0,0,.18);
+  animation:pageFade .8s ease
+}
+h1{
+  font-size:34px;
+  font-weight:700;
+  margin-bottom:25px;
+  color:#0f2027
+}
+.form-row{
+  margin-bottom:18px
+}
+label{
+  display:block;
+  font-weight:600;
+  margin-bottom:6px;
+  color:#203a43;
+  transition:color .3s ease
+}
+input[type=text],
+input[type=email],
+input[type=date],
+textarea{
+  width:65%;
+  padding:12px 14px;
+  border-radius:10px;
+  border:1px solid #bbb;
+  font-size:15px;
+  transition:all .3s ease;
+  background:#fff
+}
+input:focus,
+textarea:focus{
+  outline:none;
+  border-color:#2c5364;
+  box-shadow:0 0 0 4px rgba(44,83,100,.15)
+}
+.form-row:hover label{
+  color:#0f2027
+}
+textarea{
+  height:90px;
+  resize:none
+}
+.radio-group,
+.checkbox-grid{
+  display:flex;
+  gap:30px;
+  margin-top:8px
+}
+.radio-group label,
+.checkbox-grid label{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-weight:500;
+  cursor:pointer;
+  transition:transform .3s ease,color .3s ease
+}
+.radio-group label:hover,
+.checkbox-grid label:hover{
+  transform:translateX(3px);
+  color:#0f2027
+}
+input[type=radio],
+input[type=checkbox]{
+  accent-color:#2c5364;
+  transform:scale(1.1);
+  cursor:pointer
+}
+.checkbox-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px 60px
+}
+.file-input{
+  width:65%;
+  padding:10px;
+  border-radius:10px;
+  border:1px dashed #999;
+  background:#f8fafc;
+  transition:all .3s ease
+}
+.file-input:hover{
+  background:#eef3f8;
+  border-color:#2c5364
+}
+.submit-btn{
+  margin-top:30px;
+  padding:14px 36px;
+  font-size:16px;
+  background:linear-gradient(135deg,#1e90ff,#007bff);
+  color:#fff;
+  border:none;
+  border-radius:12px;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow:0 15px 35px rgba(0,123,255,.4);
+  transition:all .35s ease
+}
+.submit-btn:hover{
+  transform:translateY(-4px);
+  box-shadow:0 25px 55px rgba(0,123,255,.6)
+}
+.submit-btn:active{
+  transform:scale(.97)
+}
+.photo-preview-box{
+  position:absolute;
+  top:40px;
+  right:40px;
+  width:150px;
+  height:170px;
+  border:2px dashed #aaa;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:12px;
+  color:#777;
+  overflow:hidden;
+  transition:all .4s ease
+}
+.photo-preview-box:hover{
+  border-color:#2c5364;
+  box-shadow:0 0 25px rgba(44,83,100,.3)
+}
+.photo-preview-box img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:none;
+  transition:transform .4s ease
+}
+.photo-preview-box:hover img{
+  transform:scale(1.1)
+}
+@keyframes pageFade{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:900px){
+  .form-page{
+    width:95%;
+    padding:25px
+  }
+  input,
+  textarea,
+  .file-input{
+    width:100%
+  }
+  .photo-preview-box{
+    position:static;
+    margin-bottom:25px
+  }
+}
+.form-row input:hover,
+.form-row textarea:hover{
+  border-color:#0f2027
+}
+.form-row input::placeholder,
+textarea::placeholder{
+  color:#888
+}
+.form-row:hover input::placeholder{
+  color:#555
+}
+.radio-group input:hover,
+.checkbox-grid input:hover{
+  transform:scale(1.2)
+}
+.checkbox-grid label:hover input{
+  box-shadow:0 0 6px rgba(44,83,100,.4)
+}
+.form-page::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:18px;
+  pointer-events:none;
+  box-shadow:inset 0 0 0 0 rgba(44,83,100,.4);
+  transition:box-shadow .5s ease
+}
+.form-page:hover::after{
+  box-shadow:inset 0 0 0 3px rgba(44,83,100,.4)
+}
+</style>
+
+<div class="form-page">
+  <div class="photo-preview-box">
+    <img id="photoPreview">
+    <span id="photoText">Photo Preview</span>
+  </div>
+
+  <h1>User Registration Form</h1>
+
+  <%= form_with model: @user, local: true do |f| %>
+
+    <div class="form-row">
+      <label>Name</label>
+      <%= f.text_field :name %>
+    </div>
+
+    <div class="form-row">
+      <label>Email</label>
+      <%= f.email_field :email %>
+    </div>
+
+    <div class="form-row">
+      <label>Mobile Number</label>
+      <%= f.text_field :mobile_number, placeholder: "10 digit mobile number" %>
+    </div>
+
+    <div class="form-row">
+      <label>Date of Birth</label>
+      <%= f.date_field :date_of_birth %>
+    </div>
+
+    <div class="form-row">
+      <label>Gender</label>
+      <div class="radio-group">
+        <label><%= f.radio_button :gender, "Male" %> Male</label>
+        <label><%= f.radio_button :gender, "Female" %> Female</label>
+        <label><%= f.radio_button :gender, "Other" %> Other</label>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label>Hobbies</label>
+      <div class="checkbox-grid">
+        <% ["Reading","Sports","Music","Coding","Traveling","Photography"].each do |h| %>
+          <label><%= check_box_tag "user[hobbies][]", h %> <%= h %></label>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label>Other Hobby</label>
+      <%= text_field_tag "user[hobbies][]", nil, placeholder: "Write your hobby" %>
+    </div>
+
+    <div class="form-row">
+      <label>Bio</label>
+      <%= f.text_area :bio %>
+    </div>
+
+    <div class="form-row">
+      <label>Upload Photo</label>
+      <%= f.file_field :photo, class: "file-input", accept: "image/*", onchange: "previewPhoto(event)" %>
+    </div>
+
+    <div class="form-row">
+      <label>Upload Resume</label>
+      <%= f.file_field :resume, class: "file-input" %>
+    </div>
+
+    <div class="form-row">
+      <label>Upload Intro Video</label>
+      <%= f.file_field :intro_video, class: "file-input" %>
+    </div>
+
+    <%= f.submit "Submit", class: "submit-btn" %>
+
+  <% end %>
+</div>
+
+<script>
+function previewPhoto(event){
+  const img=document.getElementById("photoPreview");
+  const text=document.getElementById("photoText");
+  img.src=URL.createObjectURL(event.target.files[0]);
+  img.style.display="block";
+  text.style.display="none";
+}
+</script>
