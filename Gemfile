@@ -70,6 +70,6 @@ group :development do
 end
 
 
-gem "twilio-ruby", "~> 7.9"
+gem "twilio-ruby", "~> 7.10"
 
 gem "prawn", "~> 2.4"
